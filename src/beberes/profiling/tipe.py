@@ -59,6 +59,9 @@ def _coba_tanggal(teks: str) -> bool:
 # Format di mana posisi hari/bulan bisa tertukar (keduanya <= 12).
 _FORMAT_AMBIGU = {"%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"}
 
+# Versi publik untuk detector yang perlu mengenali keluarga format ambigu.
+FORMAT_TANGGAL_AMBIGU = _FORMAT_AMBIGU
+
 
 def apakah_tanggal_ambigu(teks: str) -> bool:
     """True kalau format dd/mm (atau sejenis) dengan hari & bulan <= 12."""

@@ -20,7 +20,11 @@ def perbaiki(temuan: Temuan, lembar: Lembar) -> list[Perbaikan]:
         if tgl is None:
             continue
         baru = tgl.date().isoformat()
-        ambigu = apakah_tanggal_ambigu(nilai.strip()) or temuan.kode == "TGL002"
+        # asumsi_ddmm: konvensi dd/mm kolom sudah terbukti dari sel lain,
+        # jadi tanggal ambigu aman diubah otomatis.
+        ambigu = (
+            apakah_tanggal_ambigu(nilai.strip()) and not s.get("asumsi_ddmm")
+        ) or temuan.kode == "TGL002"
         hasil.append(Perbaikan(
             kode=temuan.kode, aturan="ke_tanggal",
             baris_excel=s["baris_excel"], kolom_idx=s["kolom_idx"],

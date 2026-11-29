@@ -45,8 +45,8 @@ def test_uang001():
 
 
 def test_tgl001_campuran_dan_tgl002_ambigu():
+    # Tidak ada tanggal "pasti dd/mm" -> konvensi tidak terbukti -> TGL002 tetap.
     lembar = _lembar(["Tgl"], [
-        ["14/05/2007"],      # day=14 >12 -> tidak ambigu
         ["03/04/2025"],      # ambigu
         ["2020-01-01"],      # yyyy-mm-dd
         ["5 Jan 1990"],      # d Mon yyyy
@@ -55,7 +55,35 @@ def test_tgl001_campuran_dan_tgl002_ambigu():
     temuan = jalankan(lembar, p)
     assert len(_temuan(temuan, "TGL001")) == 1
     tgl2 = _temuan(temuan, "TGL002")
-    assert len(tgl2) == 1 and tgl2[0].baris == [3]
+    assert len(tgl2) == 1 and tgl2[0].baris == [2]
+
+
+def test_tgl002_konvensi_ddmm_terbukti():
+    # Ada tanggal pasti dd/mm (hari>12) -> ambigu dianggap dd/mm, tanpa TGL002.
+    lembar = _lembar(["Tgl"], [
+        ["14/05/2007"],      # hari 14 -> pasti dd/mm
+        ["03/04/2025"],      # ambigu, tapi konvensi kolom terbukti
+        ["25/12/2024"],      # hari 25 -> pasti dd/mm
+    ])
+    p = profil_lbr(lembar)
+    temuan = jalankan(lembar, p)
+    assert not _temuan(temuan, "TGL002")
+    tgl1 = _temuan(temuan, "TGL001")
+    assert len(tgl1) == 1
+    ambigu_sel = [s for s in tgl1[0].sel if s["nilai"] == "03/04/2025"]
+    assert ambigu_sel and ambigu_sel[0].get("asumsi_ddmm") is True
+
+
+def test_fix_tanggal_konvensi_ddmm_otomatis():
+    lembar = _lembar(["Tgl"], [
+        ["14/05/2007"],
+        ["03/04/2025"],
+    ])
+    p = profil_lbr(lembar)
+    perbaikan = usulkan_semua(jalankan(lembar, p), lembar)
+    amb = [b for b in perbaikan if b.nilai_lama == "03/04/2025"]
+    assert amb and amb[0].aman_otomatis is True
+    assert amb[0].nilai_baru == "2025-04-03"
 
 
 def test_tgl003_mustahil():

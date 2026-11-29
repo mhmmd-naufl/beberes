@@ -67,7 +67,7 @@ Awalan menunjukkan kategori. Tingkat: `info`, `peringatan`, `error`.
 | FMT001 | Spasi berlebih / di tepi sel | `"  Budi  Santoso "` | Ya |
 | FMT002 | Huruf besar/kecil tidak konsisten | `"bUDI santoso"` | Ya |
 | TGL001 | Format tanggal campur dalam satu kolom | `01/02/2025`, `2-Feb-25` | Ya jika tidak ambigu |
-| TGL002 | Tanggal ambigu (dd/mm vs mm/dd) | `03/04/2025` | Tidak, minta konfirmasi |
+| TGL002 | Tanggal ambigu (dd/mm vs mm/dd) | `03/04/2025` | Tidak, minta konfirmasi. Pengecualian: bila ada tanggal lain di kolom yang membuktikan konvensi dd/mm (hari > 12), sel ambigu dianggap dd/mm, digabung ke TGL001, dan otomatis diubah ke ISO |
 | TGL003 | Tanggal mustahil | `31/02/2025` | Tidak |
 | UANG001 | Uang tersimpan sebagai teks | `"Rp 25.000"` | Ya |
 | UANG002 | Pemisah ribuan/desimal campur | `25.000,50` vs `25,000.50` | Hati-hati |

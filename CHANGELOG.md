@@ -2,6 +2,11 @@
 
 Mengikuti [Keep a Changelog](https://keepachangelog.com/) dan [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Diubah
+- TGL002 tidak lagi berisik di kolom tanggal Indonesia normal: bila ada tanggal lain yang membuktikan konvensi dd/mm (hari > 12), tanggal ambigu dianggap dd/mm, digabung ke TGL001, dan otomatis dinormalisasi ke ISO (ditandai `asumsi_ddmm` di sel temuan untuk audit). TGL002 tetap muncul bila konvensi tidak bisa dibuktikan
+
 ## [0.5.2] - 2026-11-26
 
 Build desktop via PyInstaller.
