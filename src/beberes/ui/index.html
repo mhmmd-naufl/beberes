@@ -10,31 +10,75 @@
   /* Tema tetap terang: alat utilitas lokal yang hasilnya sering dibagikan
      atau dicetak; toggle dark-mode sengaja tidak dibuat (keputusan R-21,
      lihat anti-slop/audit-001-2026-11-26.md). */
-  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1c2430; }
-  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
-  .kartu { border: 1px solid #d5dbe3; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
-  .label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
-  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
-  th, td { border: 1px solid #e2e8f0; padding: .3rem .5rem; text-align: left; }
-  th { background: #f1f5f9; }
-  .error { color: #b91c1c; } .peringatan { color: #b45309; } .info { color: #1d4ed8; }
-  button, summary, label { cursor: pointer; }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  button:focus-visible, a:focus-visible, input:focus-visible,
-  textarea:focus-visible, summary:focus-visible {
-    outline: 2px solid #0f766e; outline-offset: 2px;
+  :root {
+    --kertas: #f6f4ee;
+    --kartu: #fffefa;
+    --garis: #e6e1d5;
+    --tulisan: #221f1a;
+    --redaksi: #6f6a5e;
+    --teal: #0f766e;
+    --teal-gelap: #0b5b54;
+    --merah: #b91c1c;
+    --amber: #b45309;
+    --slate: #475569;
+    --radius-kartu: 14px;
+    --radius-buttom: 10px;
+    --font-judul: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-buttom: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  button { background: #0f766e; color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.2rem; font-size: 1rem; }
-  button.kecil { background: #e2e8f0; color: #1c2430; padding: 0 .9rem; min-height: 44px; font-size: .8rem; }
-  button.bahasa { background: #e2e8f0; color: #1c2430; padding: 0 .7rem; min-height: 32px; font-size: .8rem; }
-  button.bahasa.aktif { background: #0f766e; color: #fff; }
-  .aksi-grup { margin: .35rem 0 .25rem; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font-buttom);
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--tulisan);
+    background: var(--kertas);
+    max-width: 780px;
+    margin: 2.5rem auto 4rem;
+    padding: 0 1rem;
+  }
+  ::selection { background: var(--teal); color: #fff; }
+  h1 { font-family: var(--font-judul); font-size: 2.1rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 .35rem; }
+  header { border-bottom: 1px solid var(--garis); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+  .bar-bahasa { float: right; display: inline-flex; gap: 2px; background: #efede6; border-radius: 999px; padding: 3px; }
+  .bahasa { border: 0; background: transparent; color: var(--redaksi); font: inherit; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: 0 .8rem; min-height: 44px; cursor: pointer; }
+  .bahasa.aktif { background: var(--teal); color: #fff; }
+  .muted { color: var(--redaksi); font-size: .85rem; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius-kartu); padding: 1.25rem; margin: 1rem 0; }
+  .label { display: block; font-weight: 600; margin: .9rem 0 .3rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { border: 1px solid var(--garis); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  th { background: #e9f0ec; font-weight: 600; }
+  .error { color: var(--merah); } .peringatan { color: var(--amber); } .info { color: var(--slate); }
+  a, button, summary, input, textarea { cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--teal); outline-offset: 2px;
+  }
+  button { background: var(--teal); color: #fff; border: 0; border-radius: var(--radius-buttom); padding: .7rem 1.3rem; font-size: .95rem; font-weight: 600; min-height: 44px; }
+  button:hover:not(:disabled) { background: var(--teal-gelap); }
+  button:active:not(:disabled) { filter: brightness(.93); }
+  button.kecil { background: #efede6; color: var(--tulisan); padding: 0 .9rem; min-height: 44px; font-size: .8rem; font-weight: 600; }
+  .aksi-row { display: grid; gap: .6rem; margin-top: .9rem; }
+  .aksi-grup { display: flex; gap: .5rem; margin: .35rem 0 .25rem; }
   .gulung, .scroll { overflow: auto; }
   .scroll { max-height: 320px; }
-  textarea { width: 100%; font-family: monospace; font-size: .8rem; box-sizing: border-box; }
-  .muted { color: #64748b; font-size: .85rem; }
-  input[type="file"] { max-width: 100%; }
-  .bar-bahasa { float: right; }
+  textarea { width: 100%; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size: .8rem; border: 1px solid var(--garis); border-radius: var(--radius-buttom); padding: .6rem .7rem; background: #fbfaf5; color: var(--tulisan); resize: vertical; }
+  textarea:focus { border-color: var(--teal); }
+  input[type="file"] { max-width: 100%; accent-color: var(--teal); }
+  a { color: var(--teal); }
+  a:hover { color: var(--teal-gelap); }
+  details { margin-top: .5rem; }
+  summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--garis); }
+  footer p { margin: 0; }
+  @media (max-width: 560px) {
+    body { margin: 1.5rem auto 3rem; }
+    h1 { font-size: 1.7rem; }
+    header { padding-bottom: .9rem; }
+    .kartu { padding: 1rem; }
+    button { font-size: .9rem; }
+  }
 </style>
 </head>
 <body>
@@ -43,7 +87,7 @@
     <button type="button" class="bahasa" id="btnID" onclick="setBahasa('id')">ID</button>
     <button type="button" class="bahasa" id="btnEN" onclick="setBahasa('en')">EN</button>
   </div>
-  <h1 data-i18n="judul"><img src="/favicon.svg" alt="" width="28" height="28" style="vertical-align:-6px;margin-right:.4rem">beberes</h1>
+  <h1><img src="/favicon.svg" alt="" width="30" height="30" style="vertical-align:-6px;margin-right:.4rem"><span data-i18n="judul">beberes</span></h1>
   <p class="muted" data-i18n="subjudul">Periksa file Excel/CSV berantakan. File tidak diubah sampai kamu pilih bersihkan.</p>
 </header>
 
@@ -55,14 +99,18 @@
   <label class="label" for="aturan" data-i18n="label_aturan">Aturan YAML opsional</label>
   <p class="muted" data-i18n="aturan_hint">Kosongkan untuk pemeriksaan umum.</p>
   <textarea id="aturan" rows="4" data-i18n-ph="placeholder_aturan" placeholder="versi: 1&#10;kolom:&#10;  No HP:&#10;    tipe: hp"></textarea>
-  <p>
+  <div class="aksi-row">
     <button type="button" onclick="periksa()" data-i18n="btn_periksa">Periksa</button>
     <button type="button" onclick="bersihkan()" id="btnBersih" disabled data-i18n="btn_bersih">Bersihkan &amp; unduh</button>
-  </p>
+  </div>
 </div>
 
 <div id="hasil" aria-live="polite"></div>
 </main>
+
+<footer>
+  <p class="muted" data-i18n="footer">Data lokal. Tidak ada upload ke server lain.</p>
+</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -89,6 +137,7 @@ id: {
   th_sheet: "Sheet", th_sel: "Sel", th_perubahan: "Perubahan",
   audit_lagi: "…dan {n} baris lagi (lihat file audit)",
   sukses_urung: "✓ {n} baris audit dipulihkan:", unduh_urung: "unduh file semula",
+  footer: "Data lokal. Tidak ada upload ke server lain.",
 },
 en: {
   judul: "beberes", subjudul: "Check messy Excel/CSV files. Nothing changes until you choose to clean.",
@@ -110,6 +159,7 @@ en: {
   th_sheet: "Sheet", th_sel: "Cell", th_perubahan: "Change",
   audit_lagi: "…and {n} more rows (see audit file)",
   sukses_urung: "✓ {n} audit rows restored:", unduh_urung: "download restored file",
+  footer: "Local data. Nothing leaves your machine.",
 },
 };
 let bahasa = localStorage.getItem("beberes_bahasa") || "id";
