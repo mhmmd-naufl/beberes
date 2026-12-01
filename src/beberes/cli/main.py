@@ -10,13 +10,7 @@ from beberes.fixers import usulkan_semua
 from beberes.i18n import atur_bahasa, t
 from beberes.io import baca_berkas, simpan
 from beberes.profiling import hitung_skor, profil_lbr
-from beberes.report import (
-    buat_baris,
-    terapkan,
-    tulis_audit,
-    tulis_laporan,
-    urungkan,
-)
+from beberes.report import terapkan, tulis_audit, tulis_laporan, urungkan
 from beberes.rules import muat as muat_aturan
 from beberes.rules import periksa as periksa_aturan
 
@@ -89,11 +83,9 @@ def _ada_yang_perlu_keputusan(hasil) -> bool:
 
 
 def _cetak_ringkasan(berkas: Path, hasil, skor_sesudah=None) -> None:
-    for i, (lembar, profil, temuan, perbaikan) in enumerate(hasil):
-        ss = skor_sesudah[i] if skor_sesudah else None
-        for baris in buat_baris(str(berkas), lembar, profil, temuan, perbaikan, ss):
-            typer.echo(baris)
-        typer.echo("")
+    from .tampilan import cetak_ringkasan
+
+    cetak_ringkasan(str(berkas), hasil, skor_sesudah)
 
 
 OPSI_ATURAN = typer.Option(
@@ -241,6 +233,24 @@ def ui(port: int = typer.Option(8000, "--port", help="Port server | Server port"
     uvicorn.run(buat_app(), host="127.0.0.1", port=port)
 
 
+def tui(
+    berkas: Path | None = typer.Argument(
+        None, help="Berkas .xlsx/.csv (opsional, bisa pilih di TUI) | File (optional)"
+    ),
+    aturan: Path | None = OPSI_ATURAN,
+    bahasa: str | None = BAHASA,
+) -> None:
+    """Buka TUI interaktif  |  Open interactive TUI."""
+    if berkas is not None:
+        _siapkan(berkas, bahasa)
+    else:
+        atur_bahasa(bahasa)
+    at = _muat_aturan(aturan)
+    from .tui import jalankan
+
+    jalankan(berkas, at)
+
+
 def versi(bahasa: str | None = BAHASA) -> None:
     """Tampilkan versi  |  Show version."""
     atur_bahasa(bahasa)
@@ -255,6 +265,7 @@ app.command("clean")(bersihkan)
 app.command("urungkan")(urungkan_cmd)
 app.command("undo")(urungkan_cmd)
 app.command("ui")(ui)
+app.command("tui")(tui)
 app.command("versi")(versi)
 app.command("version")(versi)
 

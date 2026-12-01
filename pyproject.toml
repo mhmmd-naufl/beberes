@@ -29,6 +29,8 @@ dependencies = [
   "fastapi>=0.110",  # UI lokal v0.5 (roadmap)
   "uvicorn>=0.29",   # server ASGI untuk `beberes ui`
   "python-multipart>=0.0.9",  # upload file di endpoint FastAPI
+  "rich>=13",      # output terminal berwarna untuk CLI
+  "textual>=1.0",  # TUI interaktif (`beberes tui`)
 ]
 
 [project.optional-dependencies]

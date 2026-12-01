@@ -41,6 +41,17 @@ def tulis_csv(path: str | Path, lembar: Lembar) -> None:
             w.writerow(["" if c is None else c for c in baris])
 
 
+def nama_unik(folder: Path, nama: str) -> Path:
+    """Kembalikan path unik di folder (tambah _1, _2, ... bila sudah ada)."""
+    tujuan = folder / nama
+    stem, suf = Path(nama).stem, Path(nama).suffix
+    n = 1
+    while tujuan.exists():
+        tujuan = folder / f"{stem}_{n}{suf}"
+        n += 1
+    return tujuan
+
+
 def simpan(lembar: Lembar | list[Lembar], path: str | Path) -> None:
     """Simpan Lembar (atau daftar Lembar) ke path; format dari suffix."""
     path = Path(path)

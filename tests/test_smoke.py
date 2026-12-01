@@ -28,6 +28,11 @@ def test_berkas_tidak_ada():
     assert hasil.exit_code == 3
 
 
+def test_tui_bantuan():
+    hasil = runner.invoke(app, ["tui", "--help"])
+    assert hasil.exit_code == 0
+
+
 def test_i18n_dua_bahasa():
     atur_bahasa("id")
     assert "Berkas tidak ditemukan" in t("berkas_tidak_ada", berkas="a")

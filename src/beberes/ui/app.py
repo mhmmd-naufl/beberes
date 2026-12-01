@@ -16,8 +16,10 @@ from openpyxl.utils import get_column_letter
 
 from ..detectors import jalankan as deteksi_semua
 from ..fixers import usulkan_semua
-from ..io import Lembar, baca_berkas, simpan
+from ..io import Lembar, baca_berkas, nama_unik, simpan
 from ..model import Perbaikan
+from ..perbaikan import filter_grup as _filter_grup
+from ..perbaikan import grup_perbaikan as _grup_perbaikan
 from ..profiling import hitung_skor, profil_lbr
 from ..report import terapkan, tulis_audit, urungkan
 from ..rules import muat as muat_aturan
@@ -60,40 +62,6 @@ def _perbaikan_json(p: Perbaikan, gid: int) -> dict:
         "nilai_baru": str(p.nilai_baru),
         "aman_otomatis": p.aman_otomatis,
     }
-
-
-def _kunci_grup(p) -> str:
-    """Kunci unik satu grup perbaikan (kode+kolom+aturan+tingkat aman)."""
-    return f"{p.kode}|{p.kolom}|{p.aturan}|{int(p.aman_otomatis)}"
-
-
-def _grup_perbaikan(perbaikan) -> list[dict]:
-    """Kelompokkan Perbaikan per kunci; ringkas untuk UI (maks 3 contoh)."""
-    grup: dict[str, dict] = {}
-    for p in perbaikan:
-        k = _kunci_grup(p)
-        g = grup.setdefault(k, {
-            "kunci": k, "kode": p.kode, "kolom": p.kolom, "aturan": p.aturan,
-            "aman": p.aman_otomatis, "jumlah": 0, "contoh": [],
-        })
-        g["jumlah"] += 1
-        if len(g["contoh"]) < 3:
-            g["contoh"].append({"lama": str(p.nilai_lama), "baru": str(p.nilai_baru)})
-    return list(grup.values())
-
-
-def _filter_grup(perbaikan, aktif: set[str]):
-    """Saring perbaikan: hanya grup yang dicentang user yang diterapkan.
-
-    Mencentang grup aman_otomatis=False berarti konfirmasi eksplisit,
-    jadi ditandai aman agar diterapkan (D-009: tetap lewat persetujuan user).
-    """
-    hasil = []
-    for p in perbaikan:
-        if _kunci_grup(p) in aktif:
-            p.aman_otomatis = True
-            hasil.append(p)
-    return hasil
 
 
 def _aktif_per_sheet(grup_aktif: str | None) -> list[set[str]]:
@@ -150,17 +118,6 @@ def _muat_aturan(aturan: str | None):
     ) as yf:
         yf.write(aturan)
     return muat_aturan(Path(yf.name))
-
-
-def _nama_unik(folder: Path, nama: str) -> Path:
-    """Kembalikan path unik di folder (tambah _1, _2, ... bila sudah ada)."""
-    tujuan = folder / nama
-    stem, suf = Path(nama).stem, Path(nama).suffix
-    n = 1
-    while tujuan.exists():
-        tujuan = folder / f"{stem}_{n}{suf}"
-        n += 1
-    return tujuan
 
 
 def buat_app() -> FastAPI:
@@ -248,7 +205,7 @@ def buat_app() -> FastAPI:
             nama_keluar = (
                 Path(file.filename or "data").stem + "_bersih" + suf
             )
-            tujuan = _nama_unik(folder, nama_keluar)
+            tujuan = nama_unik(folder, nama_keluar)
             simpan(keluar_lembar, tujuan)
 
             audit = "\n".join(
@@ -296,7 +253,7 @@ def buat_app() -> FastAPI:
         except ValueError as e:
             raise HTTPException(400, f"Audit log rusak: {e}") from e
         suf = ".csv" if asal.suffix.lower() == ".csv" else ".xlsx"
-        tujuan = _nama_unik(folder, f"{asal.stem}_urung{suf}")
+        tujuan = nama_unik(folder, f"{asal.stem}_urung{suf}")
         simpan(lembar_list, tujuan)
         return {"unduh": f"/unduh/{tujuan.name}"}
 
