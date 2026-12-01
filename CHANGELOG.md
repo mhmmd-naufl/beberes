@@ -4,7 +4,13 @@ Mengikuti [Keep a Changelog](https://keepachangelog.com/) dan [Semantic Versioni
 
 ## [Unreleased]
 
+### Ditambahkan
+- `beberes tui`: TUI interaktif (Textual) — input berkas, tabel temuan, centang kelompok perbaikan (grup ambigu default mati), bersihkan & simpan + audit log. Argumen berkas opsional; `--aturan` dan `--bahasa` didukung
+- Output `periksa`/`bersihkan` kini panel + tabel berwarna via Rich (skor, ringkasan per kolom, detail temuan); laporan `.md` tetap teks polos
+- Dependency baru: `rich` (output terminal), `textual` (TUI)
+
 ### Diubah
+- Helper pengelompokan perbaikan (`kunci_grup`, `grup_perbaikan`, `filter_grup`) pindah ke `beberes/perbaikan.py` dan `nama_unik` ke `beberes/io` — dipakai bersama UI web dan TUI
 - TGL002 tidak lagi berisik di kolom tanggal Indonesia normal: bila ada tanggal lain yang membuktikan konvensi dd/mm (hari > 12), tanggal ambigu dianggap dd/mm, digabung ke TGL001, dan otomatis dinormalisasi ke ISO (ditandai `asumsi_ddmm` di sel temuan untuk audit). TGL002 tetap muncul bila konvensi tidak bisa dibuktikan
 
 ## [0.5.2] - 2026-11-26

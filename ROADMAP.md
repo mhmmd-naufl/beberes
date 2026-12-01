@@ -65,6 +65,14 @@ Cerita demo: "admin non-teknis rapikan data lewat browser, tanpa terminal".
 - [x] Before/after diff: field `diff` di `/api/bersihkan` + tabel audit di UI
 - [ ] Tes dengan 2-3 user nyata, catat di dokumen 05
 
+## v0.6: TUI + polish (kandidat)
+
+- [x] `beberes tui`: TUI interaktif (Textual) — periksa, centang grup perbaikan, bersihkan + audit (D-016)
+- [x] Output CLI `periksa`/`bersihkan` via Rich (panel + tabel berwarna)
+- [ ] Partial undo by kode/sel (spek "nanti")
+- [ ] pywebview untuk exe (D-014) + build exe macOS/Linux
+- [ ] Tes TUI dengan user nyata
+
 ## v1.0: Ekosistem
 
 - [ ] Sistem plugin (validator/fixer tambahan)

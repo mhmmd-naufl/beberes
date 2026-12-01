@@ -22,8 +22,17 @@
   attach exe ke GitHub Release; `workflow_dispatch` upload artifact.
   Tervalidasi via dispatch manual (artifact 18MB, 1m15s)
 
+## 2026-12-01 — TUI + output Rich
+
+- **`beberes tui`** (Textual): TUI interaktif — input/argumen berkas, tabel temuan, centang kelompok perbaikan (grup ambigu default mati), "Bersihkan & simpan" -> `<nama>_bersih` + `.audit.jsonl`. Desain minimal: tanpa header, spinner loading, panel tersembunyi sampai ada hasil (D-016)
+- **Output CLI Rich**: `periksa`/`bersihkan` kini panel + tabel berwarna (skor, ringkasan per kolom, detail temuan); `laporan.md` tetap teks polos
+- **Refactor**: `kunci_grup`/`grup_perbaikan`/`filter_grup` -> `beberes/perbaikan.py`; `nama_unik` -> `beberes/io` (dipakai UI web + TUI)
+- **Dependensi baru**: `rich`, `textual`
+- **Verifikasi**: ruff bersih, 124 test pass (termasuk smoke `tui --help`); TUI diuji headless via `run_test()` end-to-end
+- Sudah dicatat: CHANGELOG [Unreleased], ROADMAP bagian "v0.6: TUI + polish (kandidat)", D-016 di docs/06
+
 ## Berikutnya
 
-- Exe masih console (pywebview menyusul, D-014); build macOS/Linux belum ada
-- Posting draft sosmed, kumpulkan respons form -> docs/05
-- Kandidat v0.6: heuristik TGL002, partial undo
+- User testing nyata tetap blocker v1.0 (form Google + draft sosmed menunggu diposting)
+- Kandidat v0.6: partial undo by kode/sel, pywebview untuk exe (D-014), build exe macOS/Linux, tes TUI dengan user
+- Level desa/kelurahan wilayah (83rb) masih backlog
